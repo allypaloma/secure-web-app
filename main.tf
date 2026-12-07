@@ -16,6 +16,10 @@ resource "docker_image" "flask_app" {
     context    = "${path.module}/app"
     dockerfile = "Dockerfile"
   }
+  triggers = {
+    app_py     = filemd5("${path.module}/app/app.py")
+    dockerfile = filemd5("${path.module}/app/Dockerfile")
+  }
 }
 
 resource "docker_image" "nginx" {
